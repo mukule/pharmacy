@@ -9,7 +9,7 @@
 </div>
 
 <?php if ($request['status'] === 'approved'): ?>
-    <div class="alert alert-info">Changing the email updates the owner's sign-in email as well as the pharmacy and demo request records. If credentials were already sent, use “Reset password &amp; resend” from the demo requests list to send new access details.</div>
+    <div class="alert alert-info">Changing the email updates the owner's sign-in email as well as the pharmacy and demo request records. Set a password below, or use “Reset password &amp; resend” from the demo requests list to email a new temporary password.</div>
 <?php endif ?>
 
 <form method="post" action="<?= site_url('admin/demo-requests/' . $request['id']) ?>">
@@ -56,4 +56,27 @@
 
     <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Save details</button>
 </form>
+
+<?php if ($request['status'] === 'approved'): ?>
+    <form method="post" action="<?= site_url('admin/demo-requests/' . $request['id'] . '/password') ?>" class="mt-4">
+        <?= csrf_field() ?>
+        <div class="card">
+            <div class="card-header bg-body fw-semibold">Set demo account password</div>
+            <div class="card-body row g-3">
+                <p class="col-12 text-body-secondary mb-0">The new password takes effect immediately and is not emailed.</p>
+                <div class="col-md-6">
+                    <label class="form-label" for="password">New password</label>
+                    <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="255">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="password_confirm">Confirm new password</label>
+                    <input class="form-control" id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="255">
+                </div>
+            </div>
+            <div class="card-footer bg-body">
+                <button class="btn btn-outline-primary" type="submit"><i class="bi bi-key"></i> Update password</button>
+            </div>
+        </div>
+    </form>
+<?php endif ?>
 <?= $this->endSection() ?>

@@ -23,6 +23,7 @@ $routes->group('admin', ['filter' => ['session', 'group:superadmin'], 'namespace
     $routes->get('demo-requests', 'DemoRequests::index');
     $routes->get('demo-requests/(:num)/edit', 'DemoRequests::edit/$1');
     $routes->post('demo-requests/(:num)', 'DemoRequests::update/$1');
+    $routes->post('demo-requests/(:num)/password', 'DemoRequests::updatePassword/$1');
     $routes->post('demo-requests/(:num)/notify', 'DemoRequests::notify/$1');
     $routes->post('demo-requests/(:num)/approve', 'DemoRequests::approve/$1');
     $routes->post('demo-requests/(:num)/reject', 'DemoRequests::reject/$1');

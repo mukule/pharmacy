@@ -400,6 +400,43 @@ class DemoRequests extends BaseController
         return redirect()->to('admin/demo-requests')->with('message', 'A new temporary password was emailed to the pharmacy owner.');
     }
 
+    public function updatePassword(int $id)
+    {
+        $post = $this->request->getPost(['password', 'password_confirm']);
+        if (! $this->validateData($post, [
+            'password'         => 'required|min_length[8]|max_length[255]',
+            'password_confirm' => 'required|matches[password]',
+        ])) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $request = model(DemoRequestModel::class)->find($id);
+        if ($request === null || $request['status'] !== 'approved' || empty($request['tenant_id'])) {
+            return redirect()->back()->with('error', 'There is no approved demo account to update.');
+        }
+
+        $owner = db_connect()->table('staff_profiles')
+            ->select('user_id')
+            ->where('tenant_id', $request['tenant_id'])
+            ->where('role', 'owner')
+            ->get()->getRowArray();
+        if ($owner === null) {
+            return redirect()->back()->with('error', 'The demo account owner could not be found.');
+        }
+
+        try {
+            (new StaffService())->resetPassword((int) $owner['user_id'], (string) $post['password']);
+        } catch (StockException $e) {
+            return redirect()->back()->with('error', $e->getMessage());
+        } catch (Throwable $e) {
+            log_message('error', 'Demo account password update failed for request ' . $id . ': ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Could not update the demo account password. Please try again.');
+        }
+
+        return redirect()->to('admin/demo-requests/' . $id . '/edit')->with('message', 'Demo account password updated.');
+    }
+
     private function uniqueSlug(string $name): string
     {
         $base = trim(url_title($name, '-', true), '-');
