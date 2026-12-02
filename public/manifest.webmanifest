@@ -1,0 +1,33 @@
+{
+  "name": "Hesabu Pharmacy",
+  "short_name": "Hesabu Rx",
+  "description": "Pharmacy stock, expiry and sales - a myhesabu.co.ke product",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0F172A",
+  "background_color": "#F1F5F9",
+  "lang": "en-KE",
+  "categories": ["business", "medical", "productivity"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Point of sale",
+      "short_name": "Sell",
+      "url": "/pos",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Expiring stock",
+      "short_name": "Expiry",
+      "url": "/stock/expiry",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
+<div class="d-flex justify-content-between mb-3"><h4>Suppliers</h4><a href="<?= site_url('suppliers/new') ?>" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New supplier</a></div>
+<form class="mb-3"><div class="input-group"><input name="q" value="<?= esc($q) ?>" class="form-control" placeholder="Search suppliers"><button class="btn btn-outline-secondary">Search</button></div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Name</th><th>Contact</th><th>Phone</th><th>Email</th><th>Status</th><th></th></tr></thead><tbody><?php foreach ($suppliers as $s): ?><tr><td><strong><?= esc($s['name']) ?></strong></td><td><?= esc($s['contact_person']) ?></td><td><?= esc($s['phone']) ?></td><td><?= esc($s['email']) ?></td><td><span class="badge text-bg-<?= $s['is_active']?'success':'secondary' ?>"><?= $s['is_active']?'Active':'Inactive' ?></span></td><td><a class="btn btn-sm btn-outline-primary" href="<?= site_url('suppliers/'.$s['id'].'/edit') ?>">Edit</a></td></tr><?php endforeach ?><?php if ($suppliers===[]): ?><tr><td colspan="6" class="text-center text-body-secondary py-4">No suppliers found.</td></tr><?php endif ?></tbody></table></div></div><div class="mt-3"><?= $pager->links() ?></div>
+<?= $this->endSection() ?>
