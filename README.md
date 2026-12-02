@@ -24,9 +24,12 @@ endpoints for future native Android use.
 composer install
 copy env .env
 # Configure app.baseURL and database credentials in .env
-php spark migrate
+php spark migrate --all
 php spark serve
 ```
+
+The `--all` option runs Shield's authentication-table migration before the
+pharmacy schema, which has a foreign key to Shield's `users` table.
 
 Demo requests are available at `/demo`. Super-admins can review and approve
 requests at `/admin/demo-requests`; the seven-day trial begins when it is
