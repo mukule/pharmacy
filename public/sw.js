@@ -5,9 +5,9 @@
  * - Page navigations: network only, falling back to the pre-cached /offline page.
  *   Authenticated HTML is NEVER written to the cache (shared counter phones).
  *
- * Bump VERSION when app.css / app.js / native.js change.
+ * Bump VERSION when cached assets change.
  */
-const VERSION = 'hesabu-v5';
+const VERSION = 'hesabu-v6';
 const STATIC_CACHE = VERSION + '-static';
 const OFFLINE_URL = '/offline';
 
@@ -16,8 +16,9 @@ const PRECACHE = [
     '/assets/css/app.css',
     '/assets/js/app.js',
     '/assets/js/native.js',
-    '/assets/icons/icon-192.png',
-    '/assets/icons/icon-512.png',
+    '/assets/icons/myhesabu-icon-192.png',
+    '/assets/icons/myhesabu-icon-512.png',
+    '/assets/icons/myhesabu-maskable-512.png',
 ];
 
 const CDN_HOSTS = ['cdn.jsdelivr.net'];

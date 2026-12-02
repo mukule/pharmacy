@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0F172A">
     <title><?= $this->renderSection('title') ?: 'Sign in' ?> · MyHesabu Pharmacy</title>
     <link rel="manifest" href="<?= base_url('manifest.webmanifest') ?>">
-    <link rel="apple-touch-icon" href="<?= base_url('assets/icons/icon-192.png') ?>">
+    <link rel="apple-touch-icon" href="<?= base_url('assets/icons/myhesabu-icon-192.png') ?>">
     <link rel="icon" href="<?= base_url('favicon.ico') ?>?v=<?= filemtime(FCPATH . 'favicon.ico') ?>" type="image/x-icon">
     <link rel="icon" href="<?= base_url('assets/img/myhesabu-favicon.svg') ?>?v=<?= filemtime(FCPATH . 'assets/img/myhesabu-favicon.svg') ?>" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
