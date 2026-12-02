@@ -34,4 +34,20 @@
         <p class="text-center mt-3 mb-0 small"><a href="<?= url_to('magic-link') ?>">Forgot password? Get a sign-in link</a></p>
     <?php endif ?>
 </form>
+
+<section class="auth-install-panel mt-4" id="pwa-install-panel" aria-labelledby="pwa-install-title">
+    <div class="d-flex align-items-start gap-3">
+        <span class="auth-install-icon" aria-hidden="true"><i class="bi bi-phone"></i></span>
+        <div class="flex-grow-1">
+            <h2 class="h6 mb-1" id="pwa-install-title">Install MyHesabu Pharmacy</h2>
+            <p class="small text-body-secondary mb-3">Add the app to your device for quick access.</p>
+        </div>
+    </div>
+    <button type="button" class="btn btn-outline-primary w-100" id="pwa-install-button">
+        <i class="bi bi-download me-1" aria-hidden="true"></i> Install app
+    </button>
+    <p class="small text-body-secondary text-center mt-2 mb-0" id="pwa-install-help" aria-live="polite">
+        Choose Install app to add it to your device.
+    </p>
+</section>
 <?= $this->endSection() ?>

@@ -80,6 +80,57 @@
         });
     }
 
+    const installPanel = document.getElementById('pwa-install-panel');
+    const installButton = document.getElementById('pwa-install-button');
+    const installHelp = document.getElementById('pwa-install-help');
+    if (installPanel && installButton && installHelp) {
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isInstalled = window.matchMedia('(display-mode: standalone)').matches
+            || navigator.standalone === true;
+        let deferredInstallPrompt = null;
+
+        if (isInstalled) {
+            installPanel.hidden = true;
+        } else {
+            installHelp.textContent = isIOS
+                ? 'On iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen.'
+                : 'If no install prompt appears, open your browser menu and choose Install app or Add to Home Screen.';
+
+            window.addEventListener('beforeinstallprompt', (event) => {
+                event.preventDefault();
+                deferredInstallPrompt = event;
+                installHelp.textContent = 'Tap Install app to add MyHesabu Pharmacy to your device.';
+            });
+
+            installButton.addEventListener('click', async () => {
+                if (!deferredInstallPrompt) {
+                    installHelp.textContent = isIOS
+                        ? 'In Safari, tap Share, then choose Add to Home Screen.'
+                        : 'Open your browser menu and choose Install app or Add to Home Screen.';
+                    return;
+                }
+
+                const prompt = deferredInstallPrompt;
+                deferredInstallPrompt = null;
+                try {
+                    await prompt.prompt();
+                    const choice = await prompt.userChoice;
+                    installHelp.textContent = choice.outcome === 'accepted'
+                        ? 'MyHesabu Pharmacy is being installed.'
+                        : 'You can install it later from your browser menu.';
+                } catch (error) {
+                    console.error('PWA installation prompt failed.', error);
+                    installHelp.textContent = 'Use your browser menu to install MyHesabu Pharmacy.';
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                installPanel.hidden = true;
+            });
+        }
+    }
+
     // PWA service worker
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

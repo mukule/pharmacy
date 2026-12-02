@@ -7,7 +7,7 @@
  *
  * Bump VERSION when app.css / app.js / native.js change.
  */
-const VERSION = 'hesabu-v4';
+const VERSION = 'hesabu-v5';
 const STATIC_CACHE = VERSION + '-static';
 const OFFLINE_URL = '/offline';
 

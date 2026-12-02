@@ -73,6 +73,8 @@ body { background: #F1F5F9; color: var(--brand); }
     --bs-btn-active-bg: var(--accent-dark);
     --bs-btn-active-border-color: var(--accent-dark);
 }
+.auth-install-panel { padding: 1rem; border: 1px solid #E2E8F0; border-radius: .9rem; background: #F8FAFC; }
+.auth-install-icon { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border-radius: .7rem; background: #FEF3C7; color: #92400E; font-size: 1.25rem; }
 
 @media (min-width: 992px) {
     .sidebar { width: 240px; flex: 0 0 240px; min-height: calc(100vh - 56px); position: sticky; top: 56px; align-self: flex-start; transition: width .2s ease, flex-basis .2s ease; }

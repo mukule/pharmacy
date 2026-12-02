@@ -11,7 +11,10 @@ class DemoEmailService
             $admins = db_connect()->table('auth_groups_users agu')
                 ->select('i.secret')
                 ->join('auth_identities i', "i.user_id = agu.user_id AND i.type = 'email_password'", 'inner')
+                ->join('users u', 'u.id = agu.user_id', 'inner')
                 ->where('agu.group', 'superadmin')
+                ->where('u.active', 1)
+                ->where('u.deleted_at', null)
                 ->get()->getResultArray();
             $recipients = array_column($admins, 'secret');
         }
@@ -23,8 +26,7 @@ class DemoEmailService
             return false;
         }
 
-        $message = '<h2>New 7-day demo request</h2>'
-            . '<p><strong>Pharmacy:</strong> ' . esc($request['pharmacy_name']) . '</p>'
+        $message = '<p><strong>Pharmacy:</strong> ' . esc($request['pharmacy_name']) . '</p>'
             . '<p><strong>Contact:</strong> ' . esc($request['contact_name']) . '</p>'
             . '<p><strong>Email:</strong> ' . esc($request['email']) . '</p>'
             . '<p><strong>Phone:</strong> ' . esc($request['phone'] ?? 'Not provided') . '</p>'
@@ -32,6 +34,7 @@ class DemoEmailService
             . '<p><strong>Location:</strong> ' . esc($request['location'] ?? 'Not provided') . '</p>'
             . '<p><strong>Notes:</strong><br>' . nl2br(esc($request['message'] ?? 'None')) . '</p>'
             . '<p><a href="' . esc(site_url('admin/demo-requests'), 'attr') . '">Review demo requests</a></p>';
+        $message = $this->emailLayout('New 7-day demo request', $message);
 
         $sent = 0;
         foreach ($recipients as $recipient) {
@@ -57,14 +60,14 @@ class DemoEmailService
 
     public function sendCredentials(array $request, string $password, string $trialEndsAt): bool
     {
-        $message = '<h2>Your MyHesabu Pharmacy demo is ready</h2>'
-            . '<p>Hello ' . esc($request['contact_name']) . ',</p>'
+        $message = '<p>Hello ' . esc($request['contact_name']) . ',</p>'
             . '<p>Your free 7-day demo for <strong>' . esc($request['pharmacy_name']) . '</strong> is active until '
             . esc($trialEndsAt) . '.</p>'
             . '<p><strong>Sign in:</strong> <a href="' . esc(site_url('login'), 'attr') . '">' . esc(site_url('login')) . '</a><br>'
             . '<strong>Email:</strong> ' . esc($request['email']) . '<br>'
             . '<strong>Temporary password:</strong> ' . esc($password) . '</p>'
             . '<p>Please change the temporary password after signing in.</p>';
+        $message = $this->emailLayout('Your MyHesabu Pharmacy demo is ready', $message);
 
         return $this->send(
             [(string) $request['email']],
@@ -111,6 +114,7 @@ class DemoEmailService
             $email->setReplyTo($replyTo);
         }
         $email->setSubject($subject);
+        $email->setAltMessage($this->plainText($message));
         $email->setMessage($message);
 
         if ($email->send()) {
@@ -128,5 +132,27 @@ class DemoEmailService
         $email->clear(true);
 
         return false;
+    }
+
+    private function emailLayout(string $heading, string $content): string
+    {
+        return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            . '<title>' . esc($heading) . '</title></head>'
+            . '<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1f5f9;"><tr><td align="center" style="padding:32px 16px;">'
+            . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#fff;border:1px solid #e2e8f0;border-radius:12px;">'
+            . '<tr><td style="padding:24px 32px;background-color:#0f172a;border-radius:12px 12px 0 0;"><div style="font-size:22px;font-weight:700;color:#fff;">myhesabu <span style="color:#f59e0b;">pharmacy</span></div></td></tr>'
+            . '<tr><td style="padding:32px;"><h1 style="margin:0 0 20px;font-size:24px;line-height:1.3;color:#0f172a;">' . esc($heading) . '</h1>'
+            . '<div style="font-size:15px;line-height:1.7;color:#334155;">' . $content . '</div></td></tr>'
+            . '<tr><td style="padding:18px 32px;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.5;color:#64748b;">Automated message from MyHesabu Pharmacy. Please do not reply.</td></tr>'
+            . '</table></td></tr></table></body></html>';
+    }
+
+    private function plainText(string $html): string
+    {
+        $text = preg_replace('/<br\s*\/?>|<\/p>/i', "\n", $html);
+        $text = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim(preg_replace("/\n{3,}/", "\n\n", $text) ?? $text);
     }
 }
