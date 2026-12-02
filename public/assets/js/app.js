@@ -40,6 +40,22 @@
         if (el && !confirm(el.dataset.confirm)) e.preventDefault();
     });
 
+    document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+        const input = document.getElementById(toggle.dataset.passwordToggle);
+        const icon = toggle.querySelector('.bi');
+        if (!(input instanceof HTMLInputElement) || !icon) return;
+
+        toggle.addEventListener('click', () => {
+            const showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+            icon.classList.toggle('bi-eye', !showPassword);
+            icon.classList.toggle('bi-eye-slash', showPassword);
+            toggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+            toggle.setAttribute('title', showPassword ? 'Hide password' : 'Show password');
+            toggle.setAttribute('aria-pressed', String(showPassword));
+        });
+    });
+
     document.querySelectorAll('.table-responsive > table').forEach((table) => {
         const headers = table.tHead?.rows[table.tHead.rows.length - 1];
         if (!headers) return;

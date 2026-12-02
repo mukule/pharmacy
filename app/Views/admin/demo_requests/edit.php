@@ -58,7 +58,7 @@
 </form>
 
 <?php if ($request['status'] === 'approved'): ?>
-    <form method="post" action="<?= site_url('admin/demo-requests/' . $request['id'] . '/password') ?>" class="mt-4">
+    <form method="post" action="<?= site_url('admin/demo-requests/' . $request['id'] . '/password') ?>" class="mt-4" autocomplete="off">
         <?= csrf_field() ?>
         <div class="card">
             <div class="card-header bg-body fw-semibold">Set demo account password</div>
@@ -66,11 +66,17 @@
                 <p class="col-12 text-body-secondary mb-0">The new password takes effect immediately and is not emailed.</p>
                 <div class="col-md-6">
                     <label class="form-label" for="password">New password</label>
-                    <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="255">
+                    <div class="input-group">
+                        <input class="form-control" id="password" name="password" type="password" autocomplete="off" required minlength="8" maxlength="255">
+                        <button class="btn btn-outline-secondary" type="button" data-password-toggle="password" aria-label="Show password" aria-controls="password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="password_confirm">Confirm new password</label>
-                    <input class="form-control" id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="255">
+                    <div class="input-group">
+                        <input class="form-control" id="password_confirm" name="password_confirm" type="password" autocomplete="off" required minlength="8" maxlength="255">
+                        <button class="btn btn-outline-secondary" type="button" data-password-toggle="password_confirm" aria-label="Show password" aria-controls="password_confirm" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
                 </div>
             </div>
             <div class="card-footer bg-body">

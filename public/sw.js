@@ -7,7 +7,7 @@
  *
  * Bump VERSION when cached assets change.
  */
-const VERSION = 'hesabu-v6';
+const VERSION = 'hesabu-v7';
 const STATIC_CACHE = VERSION + '-static';
 const OFFLINE_URL = '/offline';
 
